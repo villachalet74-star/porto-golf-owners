@@ -339,11 +339,11 @@ function screenPending(msg, ok){
 function adCard(a, opts){
   const photo = a._photo ? '<img src="'+a._photo+'" alt="">' : "";
   const owner = opts && opts.owner ? '<div class="muted">'+esc(nameOf(a.owner_id))+'</div>' : "";
-  return `<div class="ad" data-ad="${a.id}">
+  return `<div class="ad" data-ad="${a.id}" role="button" tabindex="0">
     ${photo}
     <div class="body">
       <div class="row2"><h3>${esc(a.title)}</h3>${statusChip(a.status)}</div>
-      <div>${owner}<span class="tag">${purposeLabel(a.purpose)}</span><span class="tag">${esc(a.area||"—")}</span></div>
+      <div>${owner}<span class="tag">${purposeLabel(a.purpose)}</span>${a.area? '<span class="tag">'+esc(a.area)+'</span>':''}</div>
       <div class="price">${money(a.price)}</div>
     </div>
   </div>`;
@@ -599,6 +599,12 @@ async function openAd(id){
   await loadNames([a.owner_id]);
   await render();
 }
+
+document.addEventListener("keydown", async function(ev){
+  if(ev.key !== "Enter" && ev.key !== " ") return;
+  const card = ev.target.closest("[data-ad]");
+  if(card && !ev.target.closest("[data-act]")){ ev.preventDefault(); await openAd(card.getAttribute("data-ad")); }
+});
 
 document.addEventListener("click", async function(ev){
   const nav = ev.target.closest("[data-nav]");
