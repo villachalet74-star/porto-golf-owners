@@ -278,9 +278,9 @@ function screenAuth(msg, ok){
       <h2>دخول</h2>
       ${errBox(msg)}${okBox(ok)}
       <label>الإيميل</label>
-      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+      <input id="email" aria-label="الإيميل" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
       <label>الباسورد</label>
-      <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <input id="pass" aria-label="الباسورد" type="password" autocomplete="current-password" placeholder="••••••••">
       <div class="spacer"></div>
       <button data-act="login">دخول</button>
       <div class="btnrow" style="margin-top:10px">
@@ -312,20 +312,20 @@ function screenPending(msg, ok){
       ${errBox(msg)}${okBox(ok)}
       ${j && j.status==="rejected" ? '<div class="err">طلبك السابق اترفض: '+esc(j.admin_note||"من غير سبب مكتوب")+'</div>' : ""}
       <p class="muted">اكتبي بياناتك وبيانات الوحدة، وارفعي صورة من إثبات الملكية (عقد أو ما يفيد).</p>
-      <label>الاسم بالكامل</label><input id="jname" value="${esc((S.profile&&S.profile.full_name)||"")}">
-      <label>الموبايل</label><input id="jphone" inputmode="tel" value="${esc((S.profile&&S.profile.phone)||"")}">
-      <label>رقم / وصف الوحدة</label><input id="junit" placeholder="مثال: فيلا ٢٣ — المرحلة الأولى">
+      <label>الاسم بالكامل</label><input id="jname" aria-label="الاسم بالكامل" value="${esc((S.profile&&S.profile.full_name)||"")}">
+      <label>الموبايل</label><input id="jphone" aria-label="الموبايل" inputmode="tel" value="${esc((S.profile&&S.profile.phone)||"")}">
+      <label>رقم / وصف الوحدة</label><input id="junit" aria-label="رقم الوحدة" placeholder="مثال: فيلا ٢٣ — المرحلة الأولى">
       <label>المنطقة</label>
-      <select id="jarea">
+      <select id="jarea" aria-label="المنطقة">
         <option value="">اختاري</option>
         <option>المرحلة الأولى</option><option>المرحلة الثانية</option>
         <option>المرحلة الثالثة</option><option>الأكوا</option><option>البحيرات</option><option>أخرى</option>
       </select>
       <label>نوع الوحدة</label>
-      <select id="jtype"><option value="">اختاري</option><option>فيلا</option><option>شاليه</option><option>استوديو</option><option>شقة</option><option>توين هاوس</option></select>
+      <select id="jtype" aria-label="نوع الوحدة"><option value="">اختاري</option><option>فيلا</option><option>شاليه</option><option>استوديو</option><option>شقة</option><option>توين هاوس</option></select>
       <label>إثبات الملكية (صورة أو PDF)</label>
-      <input id="jproof" type="file" accept="image/*,application/pdf">
-      <label>ملاحظة (اختياري)</label><textarea id="jnote" style="min-height:70px"></textarea>
+      <input id="jproof" aria-label="إثبات الملكية" type="file" accept="image/*,application/pdf">
+      <label>ملاحظة (اختياري)</label><textarea id="jnote" aria-label="ملاحظة" style="min-height:70px"></textarea>
       <div class="spacer"></div>
       <button data-act="send-join">ابعت الطلب</button>
       <div class="btnrow" style="margin-top:10px"><button class="ghost" data-act="logout">خروج</button></div>
@@ -376,16 +376,16 @@ function screenNewAd(msg){
     <div class="card">
       <h2>إعلان جديد</h2>
       ${errBox(msg)}
-      <label>عنوان الإعلان</label><input id="atitle" placeholder="شاليه على البحيرة — دور أرضي">
-      <label>الوصف</label><textarea id="adesc" placeholder="المساحة، التشطيب، الفرش، واي فيو..."></textarea>
+      <label>عنوان الإعلان</label><input id="atitle" aria-label="عنوان الإعلان" placeholder="شاليه على البحيرة — دور أرضي">
+      <label>الوصف</label><textarea id="adesc" aria-label="الوصف" placeholder="المساحة، التشطيب، الفرش، واي فيو..."></textarea>
       <label>نوع العرض</label>
-      <select id="apurpose"><option value="rent_monthly">إيجار شهري</option><option value="rent_daily">إيجار يومي</option><option value="sale">بيع</option></select>
-      <label>السعر (ج.م)</label><input id="aprice" inputmode="numeric" placeholder="25000">
+      <select id="apurpose" aria-label="نوع العرض"><option value="rent_monthly">إيجار شهري</option><option value="rent_daily">إيجار يومي</option><option value="sale">بيع</option></select>
+      <label>السعر (ج.م)</label><input id="aprice" aria-label="السعر" inputmode="numeric" placeholder="25000">
       <label>المنطقة</label>
-      <select id="aarea"><option value="">اختاري</option><option>المرحلة الأولى</option><option>المرحلة الثانية</option><option>المرحلة الثالثة</option><option>الأكوا</option><option>البحيرات</option><option>أخرى</option></select>
+      <select id="aarea" aria-label="المنطقة"><option value="">اختاري</option><option>المرحلة الأولى</option><option>المرحلة الثانية</option><option>المرحلة الثالثة</option><option>الأكوا</option><option>البحيرات</option><option>أخرى</option></select>
       <label>نوع الوحدة</label>
-      <select id="atype"><option value="">اختاري</option><option>فيلا</option><option>شاليه</option><option>استوديو</option><option>شقة</option><option>توين هاوس</option></select>
-      <label>صور (لحد ٦ صور)</label><input id="aphotos" type="file" accept="image/*" multiple>
+      <select id="atype" aria-label="نوع الوحدة"><option value="">اختاري</option><option>فيلا</option><option>شاليه</option><option>استوديو</option><option>شقة</option><option>توين هاوس</option></select>
+      <label>صور (لحد ٦ صور)</label><input id="aphotos" aria-label="صور" type="file" accept="image/*" multiple>
       <p class="small-note">ممنوع أرقام موبايل أو واتساب في الإعلان. التواصل جوه التطبيق.</p>
       <div class="spacer"></div>
       <div class="btnrow">
@@ -452,7 +452,7 @@ function screenThread(msg){
         ${list.map(m=>'<div class="bubble '+(m.from_user===S.session.user.id?"me":"them")+'">'+esc(m.body)+'</div>').join("")}
       </div>
       <label>رسالة</label>
-      <textarea id="msgbody" style="min-height:70px" placeholder="اكتبي رسالتك..."></textarea>
+      <textarea id="msgbody" aria-label="رسالة" style="min-height:70px" placeholder="اكتبي رسالتك..."></textarea>
       <div class="spacer"></div>
       <button data-act="send-msg" data-to="${other}">ابعت</button>
     </div>`;
