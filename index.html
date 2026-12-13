@@ -175,7 +175,9 @@ function signOut(){ S.session=null; S.profile=null; saveSession(); S.screen="fee
 /* ---------- profile ---------- */
 async function loadProfile(){
   const uid = S.session.user.id;
-  let rows = await api("/rest/v1/own_profiles?select=id,email,full_name,phone,role&id=eq."+uid);
+  let rows;
+  try{ rows = await api("/rest/v1/own_profiles?select=id,email,full_name,phone,role&id=eq."+uid); }
+  catch(e){ S.session=null; saveSession(); throw e; }
   if(!rows.length){
     try{
       await api("/rest/v1/own_profiles", { method:"POST", body:{ id:uid, email:S.session.user.email||"" } });
