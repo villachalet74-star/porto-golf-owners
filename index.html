@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5E1622">
+<title>ملاك بورتو جولف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --burgundy:#5E1622; --burgundy-2:#7A2230; --gold:#C8A24A; --gold-soft:#E7D3A3;
+    --cream:#FBF6EE; --card:#FFFFFF; --ink:#2A2022; --muted:#8A7B7E; --line:#EADFD3;
+    --ok:#2F7D4F; --warn:#B4761B; --bad:#A3273A;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
+    font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;font-size:16px;line-height:1.6}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  a{color:var(--burgundy);text-decoration:none}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  header.top{background:linear-gradient(160deg,var(--burgundy),var(--burgundy-2));color:#fff;
+    padding:18px 16px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(94,22,34,.18)}
+  header.top .row{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--burgundy);
+    display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+  header.top h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.2px}
+  header.top .sub{margin:0;font-size:12px;color:var(--gold-soft)}
+  .chip{margin-inline-start:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
+  main{padding:16px 0 90px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;
+    box-shadow:0 1px 3px rgba(42,32,34,.04)}
+  .card h2{margin:0 0 8px;font-size:16px}
+  .muted{color:var(--muted);font-size:13px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+  input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;
+    background:#fff;font-family:inherit;font-size:15px;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  button{font-family:inherit;font-size:15px;font-weight:600;border:0;border-radius:12px;padding:13px 16px;
+    cursor:pointer;background:var(--burgundy);color:#fff;width:100%}
+  button.ghost{background:#fff;color:var(--burgundy);border:1.5px solid var(--burgundy)}
+  button.gold{background:var(--gold);color:#3B1119}
+  button.small{width:auto;padding:8px 14px;font-size:13px;border-radius:10px}
+  button:disabled{opacity:.55}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap}
+  .btnrow > *{flex:1 1 auto}
+  .tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:74px;z-index:15}
+  .tabs button{width:auto;background:transparent;color:var(--muted);border-radius:999px;padding:8px 14px;font-size:14px}
+  .tabs button.on{background:var(--burgundy);color:#fff}
+  .nav{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+    display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:30}
+  .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);flex:1;padding:4px 0}
+  .nav a.on{color:var(--burgundy);font-weight:700}
+  .nav .ic{font-size:19px;line-height:1}
+  .ad{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin-bottom:12px}
+  .ad img{width:100%;height:180px;object-fit:cover;display:block;background:#eee}
+  .ad .body{padding:12px 14px}
+  .ad h3{margin:0 0 4px;font-size:16px}
+  .tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;background:#F3E9DA;color:#7A5B22;margin-inline-end:6px}
+  .tag.ok{background:#E6F3EC;color:var(--ok)} .tag.warn{background:#FBF0DC;color:var(--warn)}
+  .tag.bad{background:#FBE7EA;color:var(--bad)}
+  .price{font-weight:700;color:var(--burgundy);margin-top:6px}
+  .row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .empty{text-align:center;color:var(--muted);padding:36px 12px}
+  .err{background:#FBE7EA;color:var(--bad);border:1px solid #F0C9CF;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+  .okmsg{background:#E6F3EC;color:var(--ok);border:1px solid #C4E3D2;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+  .thread{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+  .bubble{max-width:82%;padding:9px 12px;border-radius:14px;font-size:14px}
+  .bubble.me{align-self:flex-start;background:var(--burgundy);color:#fff;border-bottom-right-radius:4px}
+  .bubble.them{align-self:flex-end;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .thumbs img{width:100%;height:86px;object-fit:cover;border-radius:10px;background:#eee}
+  .divider{height:1px;background:var(--line);margin:12px 0}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0}
+  .kv span:first-child{color:var(--muted)}
+  .center{text-align:center}
+  .hero{background:linear-gradient(160deg,#5E1622,#7A2230);color:#fff;border-radius:18px;padding:22px 18px;margin-bottom:14px}
+  .hero h2{margin:0 0 6px;font-size:20px;color:#fff}
+  .hero p{margin:0;color:var(--gold-soft);font-size:13px}
+  .linkbtn{background:none;border:0;color:var(--burgundy);font-size:13px;text-decoration:underline;padding:6px 0;width:auto;font-weight:600}
+  .spacer{height:8px}
+  .small-note{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div class="logo">PG</div>
+    <div>
+      <h1>ملاك بورتو جولف</h1>
+      <p class="sub">Villa &amp; Chalet · Porto Golf Marina</p>
+    </div>
+    <div class="chip" id="rolechip" hidden></div>
+  </div>
+</header>
+<div id="tabs"></div>
+<main class="wrap" id="view"></main>
+<div class="nav" id="nav" hidden></div>
+<script>
+(function(){
+"use strict";
+const SUPA = { url: "https://zdntirjhgsnbtjretkhi.supabase.co", key: "sb_publishable_VlQqDsaXKsB0tUx8rTmmnQ_CUn0FRso" };
+const S = { session:null, profile:null, join:null, settings:{max_active_ads:3,rules_ar:""},
+            screen:"feed", ads:[], myAds:[], units:[], msgs:[], names:{}, thread:null,
+            pendingJoins:[], pendingAds:[], owners:[], bus:null, signUrlCache:{} };
+
+/* ---------- storage ---------- */
+function saveSession(){
+  try{ localStorage.setItem("pgown", JSON.stringify(S.session||null)); }catch(e){}
+}
+function loadSession(){
+  try{ const raw=localStorage.getItem("pgown"); S.session = raw? JSON.parse(raw): null; }catch(e){ S.session=null; }
+}
+
+/* ---------- api ---------- */
+async function api(path, opts){
+  opts = opts || {};
+  const headers = Object.assign({ "apikey": SUPA.key, "Content-Type":"application/json" }, opts.headers||{});
+  const tok = opts.token || (S.session && S.session.access_token);
+  if(tok) headers["Authorization"] = "Bearer " + tok;
+  const res = await fetch(SUPA.url + path, {
+    method: opts.method || "GET",
+    headers: headers,
+    body: opts.body===undefined? undefined : JSON.stringify(opts.body)
+  });
+  const text = await res.text();
+  let data = null;
+  try{ data = text? JSON.parse(text): null; }catch(e){ data = text; }
+  if(!res.ok){
+    const msg = (data && (data.message || data.msg || data.error_description || data.hint)) || ("خطأ " + res.status);
+    const err = new Error(msg); err.status = res.status; err.data = data; throw err;
+  }
+  return data;
+}
+
+/* ---------- auth ---------- */
+async function signIn(email, password){
+  const d = await api("/auth/v1/token?grant_type=password", { method:"POST", token:null,
+    body:{ email:email, password:password } });
+  S.session = { access_token:d.access_token, refresh_token:d.refresh_token,
+                expires_at: Date.now() + ((d.expires_in||3600)*1000), user:d.user };
+  saveSession();
+}
+async function signUp(email, password){
+  const d = await api("/auth/v1/signup", { method:"POST", token:null, body:{ email:email, password:password } });
+  if(d && d.access_token){
+    S.session = { access_token:d.access_token, refresh_token:d.refresh_token,
+                  expires_at: Date.now() + ((d.expires_in||3600)*1000), user:d.user };
+    saveSession(); return {confirmed:true};
+  }
+  return {confirmed:false};
+}
+async function refresh(){
+  if(!S.session || !S.session.refresh_token) return false;
+  try{
+    const d = await api("/auth/v1/token?grant_type=refresh_token", { method:"POST", token:null,
+      body:{ refresh_token:S.session.refresh_token } });
+    S.session = { access_token:d.access_token, refresh_token:d.refresh_token,
+                  expires_at: Date.now() + ((d.expires_in||3600)*1000), user:d.user };
+    saveSession(); return true;
+  }catch(e){ S.session=null; saveSession(); return false; }
+}
+async function ensureSession(){
+  if(!S.session) return false;
+  if(S.session.expires_at && S.session.expires_at < Date.now()+30000){
+    return await refresh();
+  }
+  return true;
+}
+function signOut(){ S.session=null; S.profile=null; saveSession(); S.screen="feed"; render(); }
+
+/* ---------- profile ---------- */
+async function loadProfile(){
+  const uid = S.session.user.id;
+  let rows = await api("/rest/v1/own_profiles?select=id,email,full_name,phone,role&id=eq."+uid);
+  if(!rows.length){
+    try{
+      await api("/rest/v1/own_profiles", { method:"POST", body:{ id:uid, email:S.session.user.email||"" } });
+      rows = await api("/rest/v1/own_profiles?select=id,email,full_name,phone,role&id=eq."+uid);
+    }catch(e){}
+  }
+  S.profile = rows[0] || { id:uid, email:S.session.user.email, role:"pending" };
+  try{
+    const st = await api("/rest/v1/own_settings?select=max_active_ads,rules_ar&id=eq.1");
+    if(st && st[0]) S.settings = st[0];
+  }catch(e){}
+  if(S.profile.role === "pending"){
+    const jr = await api("/rest/v1/own_join_requests?select=*&user_id=eq."+uid+"&order=created_at.desc&limit=1");
+    S.join = jr[0] || null;
+  } else { S.join = null; }
+}
+async function loadNames(ids){
+  const want = ids.filter(id=>id && !S.names[id]);
+  if(!want.length) return;
+  const list = "(" + want.map(i=>'"'+i+'"').join(",") + ")";
+  try{
+    const rows = await api("/rest/v1/own_owners_public?select=id,full_name&id=in."+encodeURIComponent(list));
+    rows.forEach(r=>{ S.names[r.id] = r.full_name || "مالك"; });
+  }catch(e){}
+}
+function nameOf(id){ return S.names[id] || "مالك"; }
+
+/* ---------- storage ---------- */
+async function uploadPhoto(file, kind){
+  const uid = S.session.user.id;
+  const ext = (file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path = uid + "/" + (kind||"photos") + "/" + Date.now() + "-" + Math.random().toString(36).slice(2,7) + "." + ext;
+  const res = await fetch(SUPA.url + "/storage/v1/object/own-media/" + path, {
+    method:"POST",
+    headers:{ "apikey":SUPA.key, "Authorization":"Bearer "+S.session.access_token,
+              "Content-Type": file.type || "image/jpeg", "x-upsert":"true" },
+    body: file
+  });
+  if(!res.ok){ const t = await res.text(); throw new Error("الصورة ما اترفعتش: " + t.slice(0,120)); }
+  return path;
+}
+async function signUrl(path){
+  if(!path) return "";
+  if(S.signUrlCache[path]) return S.signUrlCache[path];
+  const d = await api("/storage/v1/object/sign/own-media/" + path, { method:"POST", body:{ expiresIn: 3600 } });
+  const url = SUPA.url + "/storage/v1" + d.signedURL;
+  S.signUrlCache[path] = url;
+  return url;
+}
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function money(v){ if(v===null||v===undefined||v==="") return "—";
+  try{ return Number(v).toLocaleString("ar-EG") + " ج.م"; }catch(e){ return v+" ج.م"; } }
+function purposeLabel(p){ return p==="sale"?"بيع": p==="rent_daily"?"إيجار يومي":"إيجار شهري"; }
+function statusChip(st){
+  const map={ draft:["مسودة",""], pending:["مستني موافقة","warn"], approved:["منشور","ok"],
+              rejected:["مرفوض","bad"], closed:["مقفول",""] };
+  const m = map[st]||[st,""]; return '<span class="tag '+m[1]+'">'+m[0]+'</span>';
+}
+function errBox(msg){ return msg? '<div class="err">'+esc(msg)+'</div>' : ""; }
+function okBox(msg){ return msg? '<div class="okmsg">'+esc(msg)+'</div>' : ""; }
+function fmtDate(ts){ try{ return new Date(ts).toLocaleDateString("ar-EG",{day:"numeric",month:"long"}); }catch(e){ return ""; } }
+
+/* ---------- render shell ---------- */
+function roleChip(){
+  const el = document.getElementById("rolechip");
+  if(!S.profile){ el.hidden=true; return; }
+  const map={ admin:"الإدارة", owner:"مالك", pending:"مستني تفعيل", suspended:"موقوف" };
+  el.textContent = map[S.profile.role] || S.profile.role;
+  el.hidden = false;
+}
+function renderTabs(){
+  const t = document.getElementById("tabs");
+  if(!S.profile || S.profile.role === "pending" || S.profile.role === "suspended"){ t.innerHTML=""; return; }
+  const items = [["feed","إعلانات الملاك"],["mine","إعلاناتي"],["msgs","الرسائل"],["me","حسابي"]];
+  if(S.profile.role === "admin") items.push(["admin","الإدارة"]);
+  t.className = "tabs";
+  t.innerHTML = items.map(i=>'<button data-nav="'+i[0]+'" class="'+(S.screen===i[0]?"on":"")+'">'+i[1]+'</button>').join("");
+}
+function renderNav(){
+  const n = document.getElementById("nav");
+  if(!S.profile || S.profile.role === "pending" || S.profile.role === "suspended"){ n.hidden=true; n.innerHTML=""; return; }
+  const items = [["feed","🏠","الإعلانات"],["mine","📋","إعلاناتي"],["msgs","💬","الرسائل"],["me","👤","حسابي"]];
+  if(S.profile.role === "admin") items.push(["admin","🛠","الإدارة"]);
+  n.hidden = false;
+  n.innerHTML = items.map(i=>'<a href="#" data-nav="'+i[0]+'" class="'+(S.screen===i[0]?"on":"")+'"><span class="ic">'+i[1]+'</span><span>'+i[2]+'</span></a>').join("");
+}
+
+/* ---------- screens ---------- */
+function screenAuth(msg, ok){
+  document.getElementById("tabs").innerHTML="";
+  document.getElementById("nav").hidden = true;
+  document.getElementById("view").innerHTML = `
+    <div class="hero">
+      <h2>تطبيق ملاك بورتو جولف</h2>
+      <p>حساب لكل مالك، وإعلانات الوحدات بين الملاك، والتواصل جوه التطبيق.</p>
+    </div>
+    <div class="card">
+      <h2>دخول</h2>
+      ${errBox(msg)}${okBox(ok)}
+      <label>الإيميل</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+      <label>الباسورد</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <div class="spacer"></div>
+      <button data-act="login">دخول</button>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="ghost" data-act="signup">حساب جديد</button>
+        <button class="ghost" data-act="recover">نسيتي الباسورد</button>
+      </div>
+      <p class="small-note">التطبيق للملاك فقط. أول ما تعملي حساب، بنراجع إثبات الملكية وبعدها تفتح كل الأقسام.</p>
+    </div>`;
+}
+
+function screenPending(msg, ok){
+  document.getElementById("tabs").innerHTML="";
+  document.getElementById("nav").hidden = true;
+  const j = S.join;
+  let body;
+  if(j && j.status === "pending"){
+    body = `<div class="card">
+      <h2>طلبك وصل</h2>
+      <p class="muted">مستني مراجعة الإدارة لإثبات الملكية. أول ما يتم، كل الأقسام تفتح.</p>
+      <div class="kv"><span>الوحدة</span><span>${esc(j.unit_label)}</span></div>
+      <div class="kv"><span>المنطقة</span><span>${esc(j.area||"—")}</span></div>
+      <div class="kv"><span>التاريخ</span><span>${fmtDate(j.created_at)}</span></div>
+      <div class="divider"></div>
+      <button class="ghost" data-act="logout">خروج</button>
+    </div>`;
+  } else {
+    body = `<div class="card">
+      <h2>طلب انضمام</h2>
+      ${errBox(msg)}${okBox(ok)}
+      ${j && j.status==="rejected" ? '<div class="err">طلبك السابق اترفض: '+esc(j.admin_note||"من غير سبب مكتوب")+'</div>' : ""}
+      <p class="muted">اكتبي بياناتك وبيانات الوحدة، وارفعي صورة من إثبات الملكية (عقد أو ما يفيد).</p>
+      <label>الاسم بالكامل</label><input id="jname" value="${esc((S.profile&&S.profile.full_name)||"")}">
+      <label>الموبايل</label><input id="jphone" inputmode="tel" value="${esc((S.profile&&S.profile.phone)||"")}">
+      <label>رقم / وصف الوحدة</label><input id="junit" placeholder="مثال: فيلا ٢٣ — المرحلة الأولى">
+      <label>المنطقة</label>
+      <select id="jarea">
+        <option value="">اختاري</option>
+        <option>المرحلة الأولى</option><option>المرحلة الثانية</option>
+        <option>المرحلة الثالثة</option><option>الأكوا</option><option>البحيرات</option><option>أخرى</option>
+      </select>
+      <label>نوع الوحدة</label>
+      <select id="jtype"><option value="">اختاري</option><option>فيلا</option><option>شاليه</option><option>استوديو</option><option>شقة</option><option>توين هاوس</option></select>
+      <label>إثبات الملكية (صورة أو PDF)</label>
+      <input id="jproof" type="file" accept="image/*,application/pdf">
+      <label>ملاحظة (اختياري)</label><textarea id="jnote" style="min-height:70px"></textarea>
+      <div class="spacer"></div>
+      <button data-act="send-join">ابعت الطلب</button>
+      <div class="btnrow" style="margin-top:10px"><button class="ghost" data-act="logout">خروج</button></div>
+    </div>`;
+  }
+  document.getElementById("view").innerHTML = body;
+}
+
+function adCard(a, opts){
+  const photo = a._photo ? '<img src="'+a._photo+'" alt="">' : "";
+  const owner = opts && opts.owner ? '<div class="muted">'+esc(nameOf(a.owner_id))+'</div>' : "";
+  return `<div class="ad" data-ad="${a.id}">
+    ${photo}
+    <div class="body">
+      <div class="row2"><h3>${esc(a.title)}</h3>${statusChip(a.status)}</div>
+      <div>${owner}<span class="tag">${purposeLabel(a.purpose)}</span><span class="tag">${esc(a.area||"—")}</span></div>
+      <div class="price">${money(a.price)}</div>
+    </div>
+  </div>`;
+}
+
+function screenFeed(msg){
+  const list = S.ads.length? S.ads.map(a=>adCard(a,{owner:true})).join("")
+    : '<div class="empty">لسه مفيش إعلانات منشورة.<br>أول إعلان يوصل من مالك، هيظهر هنا.</div>';
+  document.getElementById("view").innerHTML = `
+    ${errBox(msg)}
+    <div class="hero"><h2>إعلانات الملاك</h2><p>وحدات بورتو جولف المعروضة من أصحابها. التواصل جوه التطبيق.</p></div>
+    ${list}`;
+}
+
+function screenMine(msg){
+  const used = S.myAds.filter(a=>a.status==="pending"||a.status==="approved").length;
+  const cap = S.settings.max_active_ads || 3;
+  const list = S.myAds.length? S.myAds.map(a=>adCard(a,{})).join("")
+    : '<div class="empty">لسه مفيش إعلانات ليك.<br>ابدأي بإعلان لوحدتك.</div>';
+  document.getElementById("view").innerHTML = `
+    ${errBox(msg)}
+    <div class="card">
+      <div class="row2"><h2 style="margin:0">إعلاناتي</h2><span class="tag ${used>=cap?"bad":""}">${used} من ${cap}</span></div>
+      <p class="muted">الحد ${cap} إعلانات نشطة. كل إعلان بيراجع قبل ما يظهر.</p>
+      <button data-act="new-ad" ${used>=cap?"disabled":""}>إعلان جديد</button>
+    </div>
+    ${list}`;
+}
+
+function screenNewAd(msg){
+  document.getElementById("view").innerHTML = `
+    <div class="card">
+      <h2>إعلان جديد</h2>
+      ${errBox(msg)}
+      <label>عنوان الإعلان</label><input id="atitle" placeholder="شاليه على البحيرة — دور أرضي">
+      <label>الوصف</label><textarea id="adesc" placeholder="المساحة، التشطيب، الفرش، واي فيو..."></textarea>
+      <label>نوع العرض</label>
+      <select id="apurpose"><option value="rent_monthly">إيجار شهري</option><option value="rent_daily">إيجار يومي</option><option value="sale">بيع</option></select>
+      <label>السعر (ج.م)</label><input id="aprice" inputmode="numeric" placeholder="25000">
+      <label>المنطقة</label>
+      <select id="aarea"><option value="">اختاري</option><option>المرحلة الأولى</option><option>المرحلة الثانية</option><option>المرحلة الثالثة</option><option>الأكوا</option><option>البحيرات</option><option>أخرى</option></select>
+      <label>نوع الوحدة</label>
+      <select id="atype"><option value="">اختاري</option><option>فيلا</option><option>شاليه</option><option>استوديو</option><option>شقة</option><option>توين هاوس</option></select>
+      <label>صور (لحد ٦ صور)</label><input id="aphotos" type="file" accept="image/*" multiple>
+      <p class="small-note">ممنوع أرقام موبايل أو واتساب في الإعلان. التواصل جوه التطبيق.</p>
+      <div class="spacer"></div>
+      <div class="btnrow">
+        <button data-act="save-ad">ارسل للمراجعة</button>
+        <button class="ghost" data-act="nav" data-target="mine">إلغاء</button>
+      </div>
+    </div>`;
+}
+
+function screenAdDetail(a){
+  const imgs = (a._photos||[]).map(u=>'<img src="'+u+'" alt="">').join("");
+  const mine = a.owner_id === S.session.user.id;
+  document.getElementById("view").innerHTML = `
+    <div class="card">
+      <div class="row2"><h2 style="margin:0">${esc(a.title)}</h2>${statusChip(a.status)}</div>
+      <div class="muted">${esc(nameOf(a.owner_id))} · ${fmtDate(a.created_at)}</div>
+      <div class="thumbs">${imgs}</div>
+      <div class="spacer"></div>
+      <div class="kv"><span>نوع العرض</span><span>${purposeLabel(a.purpose)}</span></div>
+      <div class="kv"><span>المنطقة</span><span>${esc(a.area||"—")}</span></div>
+      <div class="kv"><span>نوع الوحدة</span><span>${esc(a.unit_type||"—")}</span></div>
+      <div class="kv"><span>السعر</span><span>${money(a.price)}</span></div>
+      <div class="divider"></div>
+      <p style="white-space:pre-wrap">${esc(a.description)}</p>
+      ${a.admin_note? '<div class="err">ملاحظة الإدارة: '+esc(a.admin_note)+'</div>' : ""}
+      <div class="spacer"></div>
+      ${mine? '' : '<button data-act="message-owner" data-owner="'+a.owner_id+'" data-ad="'+a.id+'">ابعت رسالة للمالك</button>'}
+      ${mine && a.status==="approved"? '<button class="ghost" data-act="close-ad" data-ad="'+a.id+'">اقفل الإعلان</button>':''}
+      ${mine? '' : '<button class="linkbtn" data-act="report-ad" data-ad="'+a.id+'">بلّغ عن الإعلان</button>'}
+      <button class="ghost" data-act="nav" data-target="${mine?"mine":"feed"}">رجوع</button>
+    </div>`;
+}
+
+function screenMsgs(){
+  const groups = {};
+  S.msgs.forEach(m=>{
+    const other = m.from_user === S.session.user.id ? m.to_user : m.from_user;
+    if(!groups[other]) groups[other] = { other:other, last:m, count:0 };
+    if(!m.read_at && m.to_user === S.session.user.id) groups[other].count++;
+    if(new Date(m.created_at) > new Date(groups[other].last.created_at)) groups[other].last = m;
+  });
+  const list = Object.values(groups).sort((a,b)=> new Date(b.last.created_at)-new Date(a.last.created_at));
+  document.getElementById("view").innerHTML = `
+    <div class="hero"><h2>الرسائل</h2><p>كلام الملاك مع بعض، جوه التطبيق.</p></div>
+    ${list.length? list.map(g=>`
+      <div class="card" data-thread="${g.other}">
+        <div class="row2"><strong>${esc(nameOf(g.other))}</strong>
+        ${g.count? '<span class="tag bad">'+g.count+' جديد</span>':''}</div>
+        <div class="muted">${esc(g.last.body.slice(0,60))}</div>
+      </div>`).join("")
+    : '<div class="empty">مفيش رسائل لسه.</div>'}`;
+}
+
+function screenThread(msg){
+  const other = S.thread;
+  const list = S.msgs.filter(m=> (m.from_user===other||m.to_user===other))
+    .sort((a,b)=> new Date(a.created_at)-new Date(b.created_at));
+  document.getElementById("view").innerHTML = `
+    <div class="card">
+      <div class="row2"><h2 style="margin:0">${esc(nameOf(other))}</h2>
+        <button class="small ghost" data-act="nav" data-target="msgs">رجوع</button></div>
+      ${errBox(msg)}
+      <div class="thread">
+        ${list.map(m=>'<div class="bubble '+(m.from_user===S.session.user.id?"me":"them")+'">'+esc(m.body)+'</div>').join("")}
+      </div>
+      <label>رسالة</label>
+      <textarea id="msgbody" style="min-height:70px" placeholder="اكتبي رسالتك..."></textarea>
+      <div class="spacer"></div>
+      <button data-act="send-msg" data-to="${other}">ابعت</button>
+    </div>`;
+}
+
+function screenMe(){
+  const p = S.profile;
+  document.getElementById("view").innerHTML = `
+    <div class="card">
+      <h2>حسابي</h2>
+      <div class="kv"><span>الاسم</span><span>${esc(p.full_name||"—")}</span></div>
+      <div class="kv"><span>الإيميل</span><span>${esc(p.email||"—")}</span></div>
+      <div class="kv"><span>الموبايل</span><span>${esc(p.phone||"—")}</span></div>
+      <div class="kv"><span>النوع</span><span>${p.role==="admin"?"الإدارة":"مالك"}</span></div>
+      <div class="divider"></div>
+      <button class="ghost" data-act="rules">قواعد التطبيق</button>
+      <div class="spacer"></div>
+      <button class="ghost" data-act="logout">خروج</button>
+    </div>`;
+}
+
+function screenRules(){
+  document.getElementById("view").innerHTML = `
+    <div class="card">
+      <h2>قواعد التطبيق</h2>
+      <p style="white-space:pre-wrap">${esc(S.settings.rules_ar||"")}</p>
+      <button class="ghost" data-act="nav" data-target="me">رجوع</button>
+    </div>`;
+}
+
+function screenAdmin(msg){
+  const joins = S.pendingJoins.length? S.pendingJoins.map(j=>`
+    <div class="card">
+      <div class="row2"><strong>${esc(j.full_name)}</strong><span class="tag warn">طلب انضمام</span></div>
+      <div class="kv"><span>الموبايل</span><span>${esc(j.phone)}</span></div>
+      <div class="kv"><span>الوحدة</span><span>${esc(j.unit_label)}</span></div>
+      <div class="kv"><span>المنطقة</span><span>${esc(j.area||"—")}</span></div>
+      ${j._proof? '<div class="thumbs"><img src="'+j._proof+'"></div>':''}
+      <div class="btnrow" style="margin-top:10px">
+        <button class="small" data-act="approve-join" data-id="${j.id}">موافقة</button>
+        <button class="small ghost" data-act="reject-join" data-id="${j.id}">رفض</button>
+      </div>
+    </div>`).join("") : '<div class="empty">مفيش طلبات جديدة.</div>';
+
+  const ads = S.pendingAds.length? S.pendingAds.map(a=>`
+    <div class="card">
+      <div class="row2"><strong>${esc(a.title)}</strong><span class="tag warn">مستني موافقة</span></div>
+      <div class="muted">${esc(nameOf(a.owner_id))} · ${esc(a.area||"—")} · ${money(a.price)}</div>
+      <div class="thumbs">${(a._photos||[]).map(u=>'<img src="'+u+'">').join("")}</div>
+      <p style="font-size:14px">${esc(a.description.slice(0,220))}</p>
+      <div class="btnrow">
+        <button class="small" data-act="approve-ad" data-id="${a.id}">نشر</button>
+        <button class="small ghost" data-act="reject-ad" data-id="${a.id}">رفض</button>
+      </div>
+    </div>`).join("") : '<div class="empty">مفيش إعلانات مستنية.</div>';
+
+  const owners = S.owners.map(o=>`
+    <div class="card">
+      <div class="row2"><strong>${esc(o.full_name||o.email)}</strong>
+        <span class="tag ${o.role==="suspended"?"bad":o.role==="admin"?"ok":""}">${o.role}</span></div>
+      <div class="muted">${esc(o.email||"")} ${o.phone? " · "+esc(o.phone):""}</div>
+      ${o.role==="owner"? '<div class="btnrow" style="margin-top:8px"><button class="small ghost" data-act="suspend" data-id="'+o.id+'">إيقاف</button></div>':''}
+      ${o.role==="suspended"? '<div class="btnrow" style="margin-top:8px"><button class="small" data-act="unsuspend" data-id="'+o.id+'">رجّع الحساب</button></div>':''}
+    </div>`).join("");
+
+  document.getElementById("view").innerHTML = `
+    ${errBox(msg)}
+    <div class="hero"><h2>الإدارة</h2><p>طلبات الانضمام، الإعلانات المستنية، والملاك.</p></div>
+    <h2 style="font-size:15px;margin:6px 4px">طلبات الانضمام</h2>${joins}
+    <h2 style="font-size:15px;margin:16px 4px 6px">إعلانات مستنية</h2>${ads}
+    <h2 style="font-size:15px;margin:16px 4px 6px">الملاك</h2>${owners}`;
+}
+
+/* ---------- data loads ---------- */
+async function withPhotos(ads){
+  for(const a of ads){
+    a._photos = [];
+    if(a.photos && a.photos.length){
+      for(const p of a.photos.slice(0,6)){
+        try{ a._photos.push(await signUrl(p)); }catch(e){}
+      }
+    }
+    a._photo = a._photos[0] || "";
+  }
+  return ads;
+}
+async function loadFeed(){
+  S.ads = await api("/rest/v1/own_ads?select=*&status=eq.approved&order=created_at.desc&limit=60");
+  await loadNames(S.ads.map(a=>a.owner_id));
+  await withPhotos(S.ads);
+}
+async function loadMine(){
+  S.myAds = await api("/rest/v1/own_ads?select=*&owner_id=eq."+S.session.user.id+"&order=created_at.desc");
+  await withPhotos(S.myAds);
+}
+async function loadMsgs(){
+  S.msgs = await api("/rest/v1/own_messages?select=*&order=created_at.desc&limit=200");
+  await loadNames(S.msgs.flatMap(m=>[m.from_user,m.to_user]));
+}
+async function loadAdmin(){
+  S.pendingJoins = await api("/rest/v1/own_join_requests?select=*&status=eq.pending&order=created_at");
+  for(const j of S.pendingJoins){ if(j.proof_path){ try{ j._proof = await signUrl(j.proof_path); }catch(e){} } }
+  S.pendingAds = await api("/rest/v1/own_ads?select=*&status=eq.pending&order=created_at");
+  await loadNames(S.pendingAds.map(a=>a.owner_id));
+  await withPhotos(S.pendingAds);
+  S.owners = await api("/rest/v1/own_profiles?select=id,full_name,email,phone,role&order=created_at");
+}
+
+/* ---------- router ---------- */
+async function render(msg, ok){
+  roleChip();
+  if(!S.session){ screenAuth(msg, ok); return; }
+  if(!S.profile){ screenAuth(msg, ok); return; }
+  if(S.profile.role === "pending" || S.profile.role === "suspended"){ screenPending(msg, ok); return; }
+  renderTabs(); renderNav();
+  try{
+    if(S.screen==="feed"){ await loadFeed(); screenFeed(msg); }
+    else if(S.screen==="mine"){ await loadMine(); screenMine(msg); }
+    else if(S.screen==="newad"){ screenNewAd(msg); }
+    else if(S.screen==="msgs"){ await loadMsgs(); screenMsgs(); }
+    else if(S.screen==="thread"){ await loadMsgs(); screenThread(msg); }
+    else if(S.screen==="me"){ screenMe(); }
+    else if(S.screen==="rules"){ screenRules(); }
+    else if(S.screen==="admin"){ await loadAdmin(); screenAdmin(msg); }
+    else if(S.screen==="addetail"){
+      await loadMsgs(); // no-op safe
+      const a = S.currentAd;
+      if(a){ await withPhotos([a]); screenAdDetail(a); } else { S.screen="feed"; await render(); }
+    }
+  }catch(e){
+    document.getElementById("view").innerHTML = errBox(e.message||"حصل خطأ") +
+      '<button class="ghost" data-act="reload">حاول تاني</button>';
+  }
+}
+
+/* ---------- actions ---------- */
+async function openAd(id){
+  let a = S.ads.concat(S.myAds).find(x=>x.id===id);
+  if(!a){ const r = await api("/rest/v1/own_ads?select=*&id=eq."+id); a = r[0]; }
+  if(!a) return;
+  S.currentAd = a; S.screen = "addetail";
+  await loadNames([a.owner_id]);
+  await render();
+}
+
+document.addEventListener("click", async function(ev){
+  const nav = ev.target.closest("[data-nav]");
+  if(nav){ ev.preventDefault(); S.screen = nav.getAttribute("data-nav"); S.thread=null; await render(); return; }
+  const adEl = ev.target.closest("[data-ad]");
+  const actEl = ev.target.closest("[data-act]");
+  const thEl = ev.target.closest("[data-thread]");
+
+  if(thEl && !actEl){ S.thread = thEl.getAttribute("data-thread"); S.screen="thread"; await render(); return; }
+  if(adEl && !actEl){ await openAd(adEl.getAttribute("data-ad")); return; }
+  if(!actEl) return;
+
+  const act = actEl.getAttribute("data-act");
+  const val = id => { const el = document.getElementById(id); return el? el.value.trim(): ""; };
+  try{
+    if(act==="login"){
+      actEl.disabled = true;
+      try{
+        await signIn(val("email"), val("pass"));
+        await loadProfile(); await render();
+      }catch(e){ await render("الدخول ما تمش: " + e.message); }
+      finally{ actEl.disabled = false; }
+      return;
+    }
+    if(act==="signup"){
+      actEl.disabled = true;
+      try{
+        const r = await signUp(val("email"), val("pass"));
+        if(r.confirmed){ await loadProfile(); await render(); }
+        else { await render(null, "اتعمل الحساب. افتحي إيميلك وأكدي الحساب، وبعدها سجلي دخول."); }
+      }catch(e){ await render("الحساب ما اتعملش: " + e.message); }
+      finally{ actEl.disabled = false; }
+      return;
+    }
+    if(act==="recover"){
+      const email = val("email");
+      if(!email){ await render("اكتبي الإيميل الأول."); return; }
+      await api("/auth/v1/recover", { method:"POST", token:null, body:{ email:email } });
+      await render(null, "بعتنالك لينك تغيير الباسورد على الإيميل.");
+      return;
+    }
+    if(act==="logout"){ signOut(); return; }
+    if(act==="reload"){ await render(); return; }
+    if(act==="rules"){ S.screen="rules"; await render(); return; }
+    if(act==="new-ad"){ S.screen="newad"; await render(); return; }
+
+    if(act==="send-join"){
+      actEl.disabled = true;
+      try{
+        const f = document.getElementById("jproof").files[0];
+        let proof_path = null;
+        if(f) proof_path = await uploadPhoto(f, "proofs");
+        await api("/rest/v1/own_join_requests", { method:"POST", body:{
+          user_id: S.session.user.id, full_name: val("jname"), phone: val("jphone"),
+          unit_label: val("junit"), area: val("jarea")||null, unit_type: val("jtype")||null,
+          proof_path: proof_path, note: val("jnote")||null, status:"pending" } });
+        try{ await api("/rest/v1/own_profiles?id=eq."+S.session.user.id, { method:"PATCH",
+          body:{ full_name: val("jname"), phone: val("jphone") } }); }catch(e){}
+        await loadProfile(); await render();
+      }catch(e){ await render(e.message); }
+      finally{ actEl.disabled = false; }
+      return;
+    }
+
+    if(act==="save-ad"){
+      actEl.disabled = true;
+      try{
+        const files = Array.from(document.getElementById("aphotos").files).slice(0,6);
+        const paths = [];
+        for(const f of files){ paths.push(await uploadPhoto(f, "photos")); }
+        const priceRaw = val("aprice").replace(/[^\d.]/g,"");
+        await api("/rest/v1/own_ads", { method:"POST", body:{
+          owner_id: S.session.user.id, title: val("atitle"), description: val("adesc"),
+          purpose: val("apurpose"), price: priceRaw? Number(priceRaw): null,
+          area: val("aarea")||null, unit_type: val("atype")||null,
+          photos: paths, status: "pending" } });
+        S.screen="mine"; await render(null, "الإعلان اتبعت للمراجعة.");
+      }catch(e){ S.screen="newad"; await render(e.message); }
+      finally{ actEl.disabled = false; }
+      return;
+    }
+
+    if(act==="close-ad"){
+      await api("/rest/v1/own_ads?id=eq."+actEl.getAttribute("data-ad"), { method:"PATCH", body:{ status:"closed" } });
+      S.screen="mine"; await render(null,"الإعلان اتقفل.");
+      return;
+    }
+
+    if(act==="message-owner"){
+      S.thread = actEl.getAttribute("data-owner");
+      await loadNames([S.thread]);
+      S.screen="thread"; await render();
+      return;
+    }
+
+    if(act==="send-msg"){
+      const to = actEl.getAttribute("data-to");
+      const body = val("msgbody");
+      if(!body){ await render("اكتبي الرسالة الأول."); return; }
+      actEl.disabled = true;
+      try{
+        await api("/rest/v1/own_messages", { method:"POST", body:{
+          ad_id: S.currentAd? S.currentAd.id : null, from_user: S.session.user.id, to_user: to, body: body } });
+        await render();
+      }catch(e){ await render(e.message); }
+      finally{ actEl.disabled = false; }
+      return;
+    }
+
+    if(act==="report-ad"){
+      const reason = prompt("سبب الإبلاغ؟");
+      if(!reason) return;
+      await api("/rest/v1/own_reports", { method:"POST", body:{
+        ad_id: actEl.getAttribute("data-ad"), reporter_id: S.session.user.id, reason: reason } });
+      await render(null,"وصلنا الإبلاغ، شكرًا.");
+      return;
+    }
+
+    if(act==="approve-join" || act==="reject-join"){
+      actEl.disabled = true;
+      await api("/rest/v1/rpc/own_decide_join", { method:"POST", body:{
+        _request: actEl.getAttribute("data-id"), _approve: act==="approve-join", _note: null } });
+      await render(null, act==="approve-join"? "اتوافق على الطلب.":"الطلب اترفض.");
+      return;
+    }
+    if(act==="approve-ad" || act==="reject-ad"){
+      actEl.disabled = true;
+      await api("/rest/v1/rpc/own_decide_ad", { method:"POST", body:{
+        _ad: actEl.getAttribute("data-id"), _approve: act==="approve-ad", _note: null } });
+      await render(null, act==="approve-ad"? "الإعلان اتنشر.":"الإعلان اترفض.");
+      return;
+    }
+    if(act==="suspend" || act==="unsuspend"){
+      actEl.disabled = true;
+      await api("/rest/v1/rpc/own_set_role", { method:"POST", body:{
+        _user: actEl.getAttribute("data-id"), _role: act==="suspend"?"suspended":"owner" } });
+      await render(null,"اتحدث.");
+      return;
+    }
+  }catch(e){
+    await render(e.message || "حصل خطأ");
+  }
+});
+
+/* ---------- boot ---------- */
+(async function boot(){
+  loadSession();
+  if(S.session){
+    const ok = await ensureSession();
+    if(ok){ try{ await loadProfile(); }catch(e){ S.profile=null; } }
+  }
+  await render();
+})();
+})();
+</script>
+</body>
+</html>
